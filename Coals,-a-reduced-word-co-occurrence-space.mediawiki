@@ -1,5 +1,3 @@
-= Coals, a reduced word co-occurrence space =
-
 == Introduction ==
 
 Coals is an algorithm that uses a collection of documents to construct a a semantic space.  The algorithm constructs a word-by-word matrix where each element in the matrix represents how frequently word_i occurs with word_j.  The matrix is then normalized by correlation, and any negative values are set to zero and all other values are replaced by it's square root.  Then, optionally, the word co-occurence matrix M is reduced using the [http://en.wikipedia.org/wiki/Singular_value_decomposition Singular Value Decomposition SVD] and retains the U matrix as the difinitive wordspace.
