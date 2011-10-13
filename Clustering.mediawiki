@@ -1,0 +1,61 @@
+= Clustering in the S-Space Package =
+
+== Introduction ==
+
+This Wiki needs to be updated
+
+{|
+! Algorithm 
+! Concurrent
+! Fixed K
+! Automaticly finds K
+! References 
+|-
+| Hierarchical Agglomerative Clustering 
+| yes 
+| yes 
+| yes 
+| [http://en.wikipedia.org/wiki/Hierarchical_clustering link] 
+|-
+| Spectral Clustering 
+| no 
+| yes 
+| yes 
+| [http://arc2.cc.gatech.edu/about.html link]
+|-
+| Link Clustering 
+| yes 
+| no 
+| yes 
+| [http://www.nature.com/nature/journal/v466/n7307/abs/nature09182.html link]
+|-
+| K-means 
+| no 
+| yes 
+| no 
+| [http://en.wikipedia.org/wiki/K-means_clustering link] 
+|-
+| Bi-secting K-Means
+| no 
+| yes 
+| no 
+| 
+|-
+| Gap Statistic
+| yes 
+| no 
+| yes 
+| [http://www-stat.stanford.edu/~tibs/ftp/gap.psSimilar link] 
+|-
+| Streaming K-Means 
+| no 
+| yes 
+| yes 
+| [http://www.cs.ucla.edu/~shindler/StreamingKMeans_soda11.pdf link] 
+|-
+| Clustering by Committee 
+| yes 
+| no 
+| yes
+| [http://aclweb.org/aclwiki/index.php?title=CBC link]
+|}
