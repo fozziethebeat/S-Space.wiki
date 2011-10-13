@@ -22,26 +22,26 @@ Coals can be invoked either using <code>java edu.ucla.sspace.mains.CoalsMain</co
 
 We provide the following options for changing the behavior of Coals and how the program is run.
 
-  * Input document sources (must provide at least one)
-    * <code>-f | --fileList <filename></code> a file containing a list of file names, each of which is treated as a separate document.
-    * <code>-d | --docFile <filename></code> a file where each line is treated as a separate document. This is the preferred option for Coals operations for large numbers of documents due to reduced I/O demands. 
+* Input document sources (must provide at least one)
+** <code>-f | --fileList <filename></code> a file containing a list of file names, each of which is treated as a separate document.
+** <code>-d | --docFile <filename></code> a file where each line is treated as a separate document. This is the preferred option for Coals operations for large numbers of documents due to reduced I/O demands. 
 
-  * Coals Options
-    * {{{-s | --reducedDimension <int>}}} Set the number of dimension to reduce to using the Singular Value Decompositon.  This is used if --reduce is set.
-    * {{{-n | --dimensions <int>}}} Set the number of columns to keep in the raw co-occurance matrix
-    * {{{-m | --maxWords <int>}}} Set the maximum number of words to keep in the space, ordered by frequency.
-    * {{{-r | --reduce}}} Set to true if the co-occurrance matrix should be reduced using the Singluar Value Decomposition.
-    
-  * Program Options
-    * {{{-t | --threads <int>}}} how many threads to use when processing the documents. The default is one per core.
-    * {{{-w | --overwrite <boolean>}}} specifies whether to overwrite the existing output files. The default is true. If set to false, a unique integer is inserted into the file name.
-    * {{{-v | --verbose}}} specifies whether to print runtime information to standard out
+* Coals Options
+** <code>-s | --reducedDimension <int></code> Set the number of dimension to reduce to using the Singular Value Decompositon.  This is used if --reduce is set.
+** <code>-n | --dimensions <int></code> Set the number of columns to keep in the raw co-occurance matrix
+** <code>-m | --maxWords <int></code> Set the maximum number of words to keep in the space, ordered by frequency.
+** <code>-r | --reduce</code> Set to true if the co-occurrance matrix should be reduced using the Singluar Value Decomposition.
 
+* Program Options
+** <code>-t | --threads <int></code> how many threads to use when processing the documents. The default is one per core.
+** <code>-w | --overwrite <boolean></code> specifies whether to overwrite the existing output files. The default is true. If set to false, a unique integer is inserted into the file name.
+** <code>-v | --verbose</code> specifies whether to print runtime information to standard out
 
 The program will then produce a file that contains the entire semantic space.  Each line in the file is formatted as follows:
-  {{{word name|value-1 value-2 ... value-N}}}, where N is the number of dimensions in the semantic space.
+  word name|value-1 value-2 ... value-N
+where N is the number of dimensions in the semantic space.
 
 == Acknowledgments ==
 
-  * We are grateful to Doug Rohde for making the SVDLIBC program freely available.
+* We are grateful to Doug Rohde for making the SVDLIBC program freely available.
  
