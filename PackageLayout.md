@@ -1,4 +1,4 @@
-# Introduction 
+# Package Layout 
 
 The S-Space Package is split up into three types of packages
 
