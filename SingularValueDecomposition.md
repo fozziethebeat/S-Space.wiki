@@ -1,14 +1,14 @@
-#summary Installation and usage guide of the Singular Value Decomposition interface.
+# Singular Value Decomposition
 
-= Introduction =
+## Introduction 
 
 The S-Space package provides a simple interface to using a variety of singular value decomposition tools so that various Semantic Spaces can be free of such work.  The options provided are:
 
-  # [http://tedlab.mit.edu/~dr/SVDLIBC/ SVDLIBC]
-  # [http://www.mathworks.com/products/matlab Matlab]
-  # [http://www.gnu.org/software/octave/ GNU Octave].  Note that the required sparse svd method is in an optional package and requires that the [http://octave.sourceforge.net/arpack/index.html ARPACK bindings for Octave] are installed.
-  # [http://math.nist.gov/javanumerics/jama/ JAMA].  Note that should JAMA be used, it needs to be specified in the {{{CLASSPATH}}} variable.  In addition, if used from within a `.jar`, the `jama.path` property must be set to the jar file.
-  # [http://acs.lbl.gov/~hoschek/colt/ COLT]  Note that should COLT be used, it needs to be specified in the {{{CLASSPATH}}} variable.  In addition, if used from within a `.jar`, the `colt.path` property must be set to the jar file.
+ * [SVDLIBC] (http://tedlab.mit.edu/~dr/SVDLIBC/)
+ * [Matlab] (http://www.mathworks.com/products/matlab)
+ * [GNU Octave (http://www.gnu.org/software/octave/).  Note that the required sparse svd method is in an optional package and requires that the [ARPACK bindings for Octave] (http://octave.sourceforge.net/arpack/index.html)  are installed.
+  # [JAMA] (http://math.nist.gov/javanumerics/jama/).  Note that should JAMA be used, it needs to be specified in the `CLASSPATH` variable.  In addition, if used from within a `.jar`, the `jama.path` property must be set to the jar file.
+  # [COLT]http://acs.lbl.gov/~hoschek/colt/   Note that should COLT be used, it needs to be specified in the {{{CLASSPATH}}} variable.  In addition, if used from within a `.jar`, the `colt.path` property must be set to the jar file.
 
 All S-Space implementations are permitted to use any of the tools above.  However, note that each has its own scalability limitations.  We recommend SVDLIBC as it is the most scalable option.  Additionally, any user of S-Space releases are only required to have at least one of the implementations install.
 
