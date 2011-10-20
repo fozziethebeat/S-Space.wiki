@@ -7,16 +7,16 @@ The S-Space package provides a simple interface to using a variety of singular v
  * [SVDLIBC] (http://tedlab.mit.edu/~dr/SVDLIBC/)
  * [Matlab] (http://www.mathworks.com/products/matlab)
  * [GNU Octave] (http://www.gnu.org/software/octave/).  Note that the required sparse svd method is in an optional package and requires that the [ARPACK bindings for Octave] (http://octave.sourceforge.net/arpack/index.html)  are installed.
-  # [JAMA] (http://math.nist.gov/javanumerics/jama/).  Note that should JAMA be used, it needs to be specified in the `CLASSPATH` variable.  In addition, if used from within a `.jar`, the `jama.path` property must be set to the jar file.
-  # [COLT] (http://acs.lbl.gov/~hoschek/colt/)   Note that should COLT be used, it needs to be specified in the `CLASSPATH` variable.  In addition, if used from within a `.jar`, the `colt.path` property must be set to the jar file.
+ * [JAMA] (http://math.nist.gov/javanumerics/jama/).  Note that should JAMA be used, it needs to be specified in the `CLASSPATH` variable.  In addition, if used from within a `.jar`, the `jama.path` property must be set to the jar file.
+ * [COLT] (http://acs.lbl.gov/~hoschek/colt/)   Note that should COLT be used, it needs to be specified in the `CLASSPATH` variable.  In addition, if used from within a `.jar`, the `colt.path` property must be set to the jar file.
 
 All S-Space implementations are permitted to use any of the tools above.  However, note that each has its own scalability limitations.  We recommend SVDLIBC as it is the most scalable option.  Additionally, any user of S-Space releases are only required to have at least one of the implementations install.
 
-= Using SVD in an S-Space =
+## Using SVD in an S-Space
 
 The Interface to the various SVD implementations is designed to be as worry free as possible for S-Space developers.  As long as the S-Space has saved it's matrix in the form of `Matrix.java`, a utility `MatrixIO.java` is available which will readily transform the matrix into an appropriately formatted file for the SVD implementations.  There are several formats which we support, each of which have their own advantages and disadvantages:
 
- *[SVDLIBC_SPARSE_TEXT] (http://tedlab.mit.edu/~dr/svdlibc/SVD_F_ST.html)
+ * [SVDLIBC_SPARSE_TEXT] (http://tedlab.mit.edu/~dr/svdlibc/SVD_F_ST.html)
  * [SVDLIBC_DENSE_TEXT] (http://tedlab.mit.edu/~dr/svdlibc/SVD_F_DT.html) 
  * [SVDLIBC_SPARSE_BINARY] (http://tedlab.mit.edu/~dr/svdlibc/SVD_F_SB.html) 
  * [SVDLIBC_DENSE_BINARY] (http://tedlab.mit.edu/~dr/svdlibc/SVD_F_DB.html) 
@@ -31,7 +31,7 @@ A sample usage of `MatrixIO.java` would be:
 
     MatrixIO.writeMatrix(myMatrix, myResultFile, Format.SVDLIBC_SPARSE_TEXT)
 
-The final step is to then to run the svd using {{{SVD.java}}} with a command such as:
+The final step is to then to run the svd using `SVD.java` with a command such as:
 
     SVD.svd(myResultFile, Algorithm.SVDLIBC, Format.MATLAB_SPARSE, 300)
 
