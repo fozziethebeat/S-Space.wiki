@@ -1,0 +1,42 @@
+== Introduction ==
+
+The S-Space Package is split up into three types of packages
+# Core utility packages.  These include tools for common data structures, matrices, and vectors
+# Core interfaces and tools for developing Semantic Space algorithms.
+# Semantic Space imlementations
+
+== Utility Packages ==
+* [/fozziethebeat/S-Space/wiki/Vector Vector]: A collection of fast vector implementations with a focus on sparse double vectors, but includes support for vectors of different primitive types.  These can be serialized and deserialized to/from a variety of formats.  Vectors serve as the main data structure backing our distributional semantics.
+* [/fozziethebeat/S-Space/wiki/Matrix Matrix]: A collection of fast matrix implementations with a focus on sparse matrices.  These can be serialized and deserialized to/from a variety of formats.  
+* [/fozziethebeat/S-Space/wiki/Util Util]: A collection of common data structures molded after the <code>java.util</code> package.  This includes some tools that are similar in spirit to [http://trove.starlight-systems.com/ GNU Trove] or [http://code.google.com/p/guava-libraries/ Google Guava].
+
+== Interfaces and Tools ==
+* [/fozziethebeat/S-Space/wiki/Common Common]: The core interface for all Semantic Space implementations, abstract S-Space implementations and serialization utilities, and a collection of Similarity metrics.
+* [ /fozziethebeat/S-Space/wiki/Clustering Clustering]: A collection of interfaces and implmentations for clustering algorithms.
+* [/fozziethebeat/S-Space/wiki/Dependency Dependency]: A tools for interacting with dependency parsed corpora and dependency parse trees.
+* [/fozziethebeat/S-Space/wiki/Basis Basis]: A collection tools for mapping features to unique indices.
+* [/fozziethebeat/S-Space/wiki/Index Index]: A collection of tools for generating index vectors that represent terms in a reduced sub-space.
+* [/fozziethebeat/S-Space/wiki/Text Text]: A collection of tools for interacting with various corpora.  
+* [/fozziethebeat/S-Space/wiki/Tools Tools]: A collection of random tools for intermediate data processing.  These often relate to specific experiments we've run using the S-Space package.
+* [/fozziethebeat/S-Space/wiki/Evaluation Evaluation]: A collection of semantic evaluation tasks that compare Semantic Space results to a variety of human gold standards.
+
+== Implementations ==
+* [/fozziethebeat/S-Space/wiki/mains Mains]: All of the mains that run Semantic Space algorithms.
+* [/fozziethebeat/S-Space/wiki/Beagle Beagle]: A hologram based representation of word co-occurrence.
+* [/fozziethebeat/S-Space/wiki/Coals Coals]: A reduced co-occurrence based Semantic Space
+* [/fozziethebeat/S-Space/wiki/DependencyRandomIndexing Dependency Random Indexing]: A version of Random Indexing that finds co-occurrences in dependency parse trees.
+* [/fozziethebeat/S-Space/wiki/DependencyVectorSpace Dependency Vector Space]: A dependency tree based co-occurrence Semantic Space.
+* [/fozziethebeat/S-Space/wiki/ExplicitSemanticAnalysis Explicit Semantic Analysis]: An extension to the Vector Space Model that allows for summaries of new documents.
+* [/fozziethebeat/S-Space/wiki/Grefenstette Grefenstette]: An early co-occurrence based Semantic Space that extracts occurrences from parse trees. 
+* [/fozziethebeat/S-Space/wiki/HyperAnalogToLanguage Hyperspace Analogue To Language]: A word-occurence space that encodes word ordering.
+* [/fozziethebeat/S-Space/wiki/IncrementalSemanticSpace Incremental Semantic Space]: A second order index vector based co-occurence space.
+* [/fozziethebeat/S-Space/wiki/LatentRelationalAnalysis Latent Relational Analysis]: A relational analysis based semantic space.
+* [/fozziethebeat/S-Space/wiki/LatentSemanticAnalysis Latent Semantic Analysis]: A term by document based space that reduces the feature space by Singular Value Decomposition.  Perhaps the most well known Semantic Space.
+* [/fozziethebeat/S-Space/wiki/NonLinearSpace Nonlinear Semantic Spaces]: Variations on HAL and LSA that reduce the feature spaces with non-linear reduction methods.
+* [/fozziethebeat/S-Space/wiki/Purandare Purandare]: An early first order word sense induction model.
+* [/fozziethebeat/S-Space/wiki/RandomIndexing RandomIndexing]: A co-occurrence space that automatically reduces the feature space by using index vectors
+* [/fozziethebeat/S-Space/wiki/ReflectiveRandomIndexing Reflective Random Indexing]: A Second order extention to Random Indexing. 
+* [/fozziethebeat/S-Space/wiki/TemporalRandomIndexing TemporalRandomIndexing]: A temporal extension to Random Indexing that tracks semantic variations overtime.
+* [/fozziethebeat/S-Space/wiki/StructuredVectorSpace Structured Vector Space]: A multi-vector semantic space that separates a semantic vector based on dependency relations. 
+* [/fozziethebeat/S-Space/wiki/VectorSpaceModel Vector Space Model]: An early term by document semantic space.
+* [/fozziethebeat/S-Space/wiki/Wordsi Wordsi]: A general framework for building Word Sense Induction models.
