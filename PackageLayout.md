@@ -38,7 +38,7 @@ The S-Space Package is split up into three types of packages
 * [Purandare] (/fozziethebeat/S-Space/wiki/Purandare) : An early first order word sense induction model.
 * [Random Indexing] (/fozziethebeat/S-Space/wiki/RandomIndexing) : A co-occurrence space that automatically reduces the feature space by using index vectors
 * [Reflective Random Indexing] (/fozziethebeat/S-Space/wiki/ReflectiveRandomIndexing) : A Second order extention to Random Indexing. 
-* [TemporalRandomIndexing] (/fozziethebeat/S-Space/wiki/TemporalRandomIndexing) : A temporal extension to Random Indexing that tracks semantic variations overtime.
+* [Temporal Random Indexing] (/fozziethebeat/S-Space/wiki/TemporalRandomIndexing) : A temporal extension to Random Indexing that tracks semantic variations overtime.
 * [Structured Vector Space] (/fozziethebeat/S-Space/wiki/StructuredVectorSpace) : A multi-vector semantic space that separates a semantic vector based on dependency relations. 
 * [Vector Space Model] (/fozziethebeat/S-Space/wiki/VectorSpaceModel) : An early term by document semantic space.
 * [Wordsi] (/fozziethebeat/S-Space/wiki/Wordsi) : A general framework for building Word Sense Induction models.
