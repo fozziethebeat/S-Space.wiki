@@ -1,7 +1,7 @@
-#summary A description of Random Indexing and how to run the S-Space algorithm for it.
-#labels Featured,Phase-Deploy,Phase-Requirements,Phase-Implementation
+# Random Indexing
 
-= Introduction =
+
+## Introduction ##
 
 Random Indexing (RI) is a word co-occurrence based approach to statistical semantics.  RI uses statistical approximations of the full word co-occurrence data to achieve dimensionality reduction.  This results in a much quicker running time and fewer required dimensions.
 
@@ -15,17 +15,17 @@ For more information on Random Indexing see the following papers for a review.
  * M. Sahlgren, "An introduction to random indexing," in Proceedings of the Methods and Applicatons of Semantic Indexing Workshop at the 7th International Conference on Terminology and Knowledge Engineering, 2005.
  * M. Sahlgren, A. Holst, and P. Kanerva, "Permutations as a means to encode order in word space," in Proceedings of the 30th Annual Meeting of the Cognitive Science Society (CogSci’08), 2008.
 
-= S-Space Implementation =
+## S-Space Implementation ##
 
-The core Random Indexing algorithm is implemented in one file [http://code.google.com/p/airhead-research/source/browse/trunk/sspace/src/edu/ucla/sspace/ri/RandomIndexing.java RandomIndexing.java].  We also support a command-line executable class, [http://code.google.com/p/airhead-research/source/browse/trunk/sspace/src/edu/ucla/sspace/mains/RandomIndexingMain.java RandomIndexingMain.java] that uses the `RandomIndexing` class to build a semantic space.
+The core Random Indexing algorithm is implemented in one file [RandomIndexing.java] (http://fozziethebeat.github.com/S-Space/apidocs/edu/ucla/sspace/ri/RandomIndexing.html) .  We also support a command-line executable class, [RandomIndexingMain.java] (http://fozziethebeat.github.com/S-Space/apidocs/edu/ucla/sspace/ri/RandomIndexing.html)  that uses the `RandomIndexing` class to build a semantic space.
 
 The current software processes a corpus as a series of "documents," which provides a way for the user to segment the corpus based on paragraph or sentence boundaries.  Segmentation is not require but has the effect of remove co-occurrence counts for words that appear across boundaries, e.g. not counting words in other sentences for sentence-based documents.  No specific segmentation choice is regarded as the best and users are encouraged to try different ones.
 
-== Software Requirements ==
+### Software Requirements ###
 
 Random Indexing requires Java 6.
 
-== Running `RandomIndexing` from the command line ==
+### Running `RandomIndexing` from the command line ###
 
 RI can be invoke either by using the `RandomIndexingMain` class or by using the `random-indexing.jar` file provided in the downloads.  Both methods are equivalent.  Both support the following options:
 
@@ -51,7 +51,7 @@ RI can be invoke either by using the `RandomIndexingMain` class or by using the 
 The result will produce a semantic space file `random-indexing.sspace` in the provided output directory.  If `overwrite` is set to `false`, a new file will be created and put in the output directory without overwriting any existing semantic space files.
 
 Example:
-{{{
-java -server -Xmx2g -jar random-indexing-jar --docFile=my_corpus.txt --threads=4 --verbose output-directory/
-}}}
-This runs the `RandomIndexingMain` class using the server JVM and a 2GB heap.  The corpus is specified as `my_corpus.txt` and is processed with each line being a different document.  The resulting `random-indexing.sspace` file will be placed in `output-directory/`.  See [FileFormats] for exact details on the output file formatting. 
+
+    java -server -Xmx2g -jar random-indexing-jar --docFile=my_corpus.txt --threads=4 --verbose output-directory/
+
+This runs the `RandomIndexingMain` class using the server JVM and a 2GB heap.  The corpus is specified as `my_corpus.txt` and is processed with each line being a different document.  The resulting `random-indexing.sspace` file will be placed in `output-directory/`.  See [FileFormats](/fozziethebeat/S-Space/wiki/FileFormats) for exact details on the output file formatting. 
