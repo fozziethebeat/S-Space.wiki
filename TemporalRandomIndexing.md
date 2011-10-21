@@ -1,47 +1,48 @@
-#summary An introduction to the Temporal Random Indexing algorithm and how to interact with the S-Space implementations
+# Temporal Random Indexing
 
-= Introduction =
+## Introduction 
 
-Temporal Random Indexing (TRI) is a semantic space algorithm designed to analyze how the meanings of words change in time.  TRI is based on the same techniques as [RandomIndexing Random Indexing], with a notable difference.  Whereas most semantic space algorithms build a matrix for representing word meaning as vectors, TRI will build a [http://en.wikipedia.org/wiki/Tensor Tensor] that represents a single word's meaning as a _matrix_.  The vectors from this matrix indicate how the semantics of the word change through time.  The following figure illustrates this change.
-[images/time-tensor.png]
+Temporal Random Indexing (TRI) is a semantic space algorithm designed to analyze how the meanings of words change in time.  TRI is based on the same techniques as [RandomIndexing Random Indexing], with a notable difference.  Whereas most semantic space algorithms build a matrix for representing word meaning as vectors, TRI will build a [Tensor] (http://en.wikipedia.org/wiki/Tensor) that represents a single word's meaning as a `matrix`.  The vectors from this matrix indicate how the semantics of the word change through time.  The following figure illustrates this change.
+![this](/fozziethebeat/S-Space/wiki/images/time-tensor.png)
 
-The matrix representing each word's semantics is ordered according to time.  For example, if the first row vector represents the semantics at time _t_, then the next row would represent the semantics for a time after _t_.  Ordering the vectors allow us to examine the similarities as time progresses.
+The matrix representing each word's semantics is ordered according to time.  For example, if the first row vector represents the semantics at time *t* then the next row would represent the semantics for a time after *t*  Ordering the vectors allow us to examine the similarities as time progresses.
 
-= Algorithm Overview = 
+## Algorithm Overview #
 
-The core algorithm can be summarized as augmenting the standard co-occurrence model through annotating _when_ two words co-occurred.  The time dimension forms the third dimension in the semantic space tensor.  We use a random project method similar to Random Indexing, where each word is assigned an index vector use to track co-occurrence.  Instead of having a single semantic vector, each word is assigned a semantic matrix.  We refer to this matrix as the *semantic slice* of a word.  Formally, for each co-occurrence of word,,i,, with word,,j,, at time _t_, the index vector for word,,j,, is added to the semantics of word,,i,, using _t_ to select which row in the semantic slice is updated.
+The core algorithm can be summarized as augmenting the standard co-occurrence model through annotating *when* two words co-occurred.  The time dimension forms the third dimension in the semantic space tensor.  We use a random project method similar to Random Indexing, where each word is assigned an index vector use to track co-occurrence.  Instead of having a single semantic vector, each word is assigned a semantic matrix.  We refer to this matrix as the *semantic slice* of a word.  Formally, for each co-occurrence of word<sub>i</sub> with word<sub>j</sub> at time *t*, the index vector for word<sub>j</sub> is added to the semantics of word<sub>i</sub> using *t* to select which row in the semantic slice is updated.
 
-Note that this method of updating has an important consequence.  Because the index vectors stay constant through time, we are able to _meaningfully_ compare the semantics between two vectors in the semantic slice for a word.  Moreover, we can sum contiguous row vectors to produce the semantics of a word for a time range.  We refer to these summations as *semantic partitions* of a slice.  For example, we could sum the vectors starting at the row _t,,June 1, 2009,,_ to _t,,June 30, 2009,,_ to create the semantics of the word for the entire month of June 2009.  Similarly, we could create semantic partitions for each month to track how the word's meaning changes on a monthly basis.  If we were to sum the vectors for all time period, this would produce the same vectors as other semantic space models that discard time.
+Note that this method of updating has an important consequence.  Because the index vectors stay constant through time, we are able to *meaningfully* compare the semantics between two vectors in the semantic slice for a word.  Moreover, we can sum contiguous row vectors to produce the semantics of a word for a time range.  We refer to these summations as *semantic partitions* of a slice.  For example, we could sum the vectors starting at the row _t,,June 1, 2009,,_ to _t,,June 30, 2009,,_ to create the semantics of the word for the entire month of June 2009.  Similarly, we could create semantic partitions for each month to track how the word's meaning changes on a monthly basis.  If we were to sum the vectors for all time period, this would produce the same vectors as other semantic space models that discard time.
 
-= Implementations =
+## Implementations ##
 
 We offer two main implementations of TRI.  The need for two is driven primarily by memory constraints; representing co-occurrence as a tensor incurs a large memory overhead that is infeasible on most systems for long time durations.  We therefore have a full implementation of TRI that stores the entire tensor in memory, and a second implementation that operates under more restrictions but scales better for certain applications.
 
-== Full TRI Implementation ==
+### Full TRI Implementation ###
 
-_Full implementation description coming soon._
+*Full implementation description coming soon.*
 
-== Fixed-Duration TRI Implementation ==
+### Fixed-Duration TRI Implementation ###
 
 The second implementation requires three things:
 
-  # The corpus is broken up into fixed-length semantic partitions, e.g. weekly partitions.  The partition length remains constant throughout the algorithm's execution.  Only a single semantic vector is use for the word; the partition is automatically summed.
-  # All documents are processed in order from least recent to most recent
-  # Once all the documents within a partition have been seen, the partition may be processed, but then discarded (i.e. not store in memory).  In this sense the algorithm operates in an on-line manner with respect to partitions.
+  1. The corpus is broken up into fixed-length semantic partitions, e.g. weekly partitions.  The partition length remains constant throughout the algorithm's execution.  Only a single semantic vector is use for the word; the partition is automatically summed.
+  2. All documents are processed in order from least recent to most recent
+  3. Once all the documents within a partition have been seen, the partition may be processed, but then discarded (i.e. not store in memory).  In this sense the algorithm operates in an on-line manner with respect to partitions.
 
 We refer to this implementation as Fixed-Duration TRI (FD-TRI).  The third requirement enables the original TRI algorithm to operate with a greatly reduced memory footprint, but at the expense of not being able to operate on multiple semantic partitions at once.  _However_, the algorithm exposes the ability to process each partition as the user sees fit, which enables the ability to save the partition for later use, or even to manually retain the semantic vectors for certain words across time.
 
-=== Running FD-TRI ===
+#### Running FD-TRI ####
 
 FD-TRI can be invoked either directly as a class or using the fd-tri.jar target:
+
   * `java edu.ucla.sspace.tri.FixedDurationTemporalRandomIndexingMain [options] <output-dir>`
   * `java -jar ft-tri.jar [options] <output-dir>`
 
-== Corpus Input ==
+### Corpus Input ###
 
-Each document in the input corpus needs a timestamp to indicate when it was created.  We use the [http://en.wikipedia.org/wiki/Unix_time unix timestamp] for all timestamps.  Furthermore the input corpus needs to be sorted so that the earliest occurring document appears first and the latest occurring document appears last.
+Each document in the input corpus needs a timestamp to indicate when it was created.  We use the [unix timestamp] (http://en.wikipedia.org/wiki/Unix_time)  for all timestamps.  Furthermore the input corpus needs to be sorted so that the earliest occurring document appears first and the latest occurring document appears last.
 
-== Program Options == 
+### Program Options ###
 
 FD-TRI provides a large number of configurable options for analyzing the changes of words.
 
@@ -93,12 +94,11 @@ FD-TRI provides a large number of configurable options for analyzing the changes
 
 
 A typical usage might look like:
-{{{
-java -server -Xmx4g -jar fd-tri.jar --verbose --threads=4 --vectorLength=10000 --tokenFilter=exclude=stoplist.txt --interestTokenList=wordsToWatch.txt  --printInterestingTokenShifts --printInterestingTokenNeighbors
-}}}
 
+    java -server -Xmx4g -jar fd-tri.jar --verbose --threads=4 --vectorLength=10000 \
+        --tokenFilter=exclude=stoplist.txt --interestTokenList=wordsToWatch.txt \
+        --printInterestingTokenShifts --printInterestingTokenNeighbors
 
+## Resources ##
 
-= Resources =
-
-  * [http://docs.google.com/present/edit?id=0ATmoQMUCn4AqZGdzdnozZzZfMTd2ZG1iOXZjaA&hl=en Slides] on using Temporal Random Indexing to discover events in blogs from our talk at the [http://clg.wlv.ac.uk/events/eETTs/index.php Events in Emerging Text Types Workshop] (eETTs) at [http://lml.bas.bg/ranlp2009/ RANLP '09]
+  * [Slides] (http://docs.google.com/present/edit?id=0ATmoQMUCn4AqZGdzdnozZzZfMTd2ZG1iOXZjaA&hl=en)  on using Temporal Random Indexing to discover events in blogs from our talk at the [Events in Emerging Text Types Workshop] (http://clg.wlv.ac.uk/events/eETTs/index.php)  (eETTs) at [RANLP '09] (http://lml.bas.bg/ranlp2009/)
