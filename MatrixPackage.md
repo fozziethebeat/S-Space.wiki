@@ -26,7 +26,7 @@ Beyond these two core interfaces, we the following tools centered around matrice
    * `OnDiskMatrix`, which stores all values on disk, suitable for extremely large matrices.
    * `SparseOnDiskMatrix`, which stores all values on disk in a sparse format, suitable for extremely large matrices.
 
-[`Matrices.java`]() provides addition utilities for handling matrices, such as:
+[`Matrices.java`](http://fozziethebeat.github.com/S-Space/apidocs/edu/ucla/sspace/matrix/Matrices.html) provides addition utilities for handling matrices, such as:
 
   * transposing a matrix.
   * getting a `synchronized` instance of any other `Matrix` instance.
