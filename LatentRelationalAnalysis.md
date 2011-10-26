@@ -5,6 +5,7 @@
 Latent Relational Analysis is a semantic space algorithm that measures relational similarity.  When two word pairs have a high degree of relational similarity, we say they are "analogous".  LRA is an extension of the [Vector Space Model] (/fozziethebeat/S-Space/wiki/VectorSpaceModel) (VSM), which constructs a matrix based on predefined patterns.  
 
 LRA improves VSM by: 
+
   * deriving patterns automatically from a corpus
   * using [Singular Value Decomposition](/fozziethebeat/S-Space/wiki/SingularValueDecomposition) to smooth frequency data
   * generating synonyms that are used to explore word pairs with similar meanings 
