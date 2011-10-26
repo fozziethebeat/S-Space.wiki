@@ -15,6 +15,24 @@ Beyond these two core interfaces, we the following tools centered around matrice
 2. Matrix Smoothing or Scaling
 3. Matrix Serialization/Deserialization
 
+## Matrix Implementations
+
+   * `YaleSparseMatrix`, using the [Yale Sparse Matrix Format] (http://en.wikipedia.org/wiki/Sparse_matrix).  This matrix is ideal for sparse matrices that can fit in memory.
+   * `GrowingSparseMatrix`, using the [Yale Sparse Matrix Format] (http://en.wikipedia.org/wiki/Sparse_matrix) this matrix can grow to any size based on the largest row and column value set.
+   * `AtomicGrowingMatrix`, an atomic matrix that will grow to any size based on the largest row and column value set.
+   * `AtomicGrowingSparseMatrix`, a sparse atomic matrix that will grow to any size based on the largest row and column value set.
+   * `AtomicGrowingSparseHashMatrix`, a sparse atomic matrix, backed by a hash map, that will grow to any size based on the largest row and column value set.  This provides faster access to each cell in the matrix at the cost of accessing rows as vectors.
+   * `ArrayMatrix`, a dense, in memory matrix for reasonably small matrices.
+   * `OnDiskMatrix`, which stores all values on disk, suitable for extremely large matrices.
+   * `SparseOnDiskMatrix`, which stores all values on disk in a sparse format, suitable for extremely large matrices.
+
+[`Matrices.java`]() provides addition utilities for handling matrices, such as:
+
+  * transposing a matrix.
+  * getting a `synchronized` instance of any other `Matrix` instance.
+  * generating a matrix from a list of [SparseDoubleVector] (http://fozziethebeat.github.com/S-Space/apidocs/edu/ucla/sspace/vector/SparseDoubleVector.html)s or [DoubleVector](http://fozziethebeat.github.com/S-Space/apidocs/edu/ucla/sspace/vector/DoubleVector.html)s.
+  * automatically selecting and instantiating the right `Matrix` class to use based on user-provided parameters and available system resources.
+
 ## Matrix Factorization
 
 Many Semantic Space models require a reduced feature space.  Matrix factorization serves as the main method for this reduction.  We provide three powerful factorization methods:
