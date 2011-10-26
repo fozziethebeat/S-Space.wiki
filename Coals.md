@@ -1,4 +1,4 @@
-# Correlated Occurrence Analogue to Lexical Semantic #
+# Correlated Occurrence Analogue to Lexical Semantics #
 
 ## Introduction ##
 
