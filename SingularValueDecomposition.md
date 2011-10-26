@@ -2,7 +2,7 @@
 
 ## Introduction 
 
-The S-Space package provides a simple interface to using a variety of singular value decomposition tools so that various Semantic Spaces can be free of such work.  The options provided are:
+The S-Space package provides wrappers around several singular value decomposition implementations.  We currently have support for the following systems, in order of preference:
 
  * [SVDLIBC] (http://tedlab.mit.edu/~dr/SVDLIBC/)
  * [Matlab] (http://www.mathworks.com/products/matlab)
@@ -10,29 +10,14 @@ The S-Space package provides a simple interface to using a variety of singular v
  * [JAMA] (http://math.nist.gov/javanumerics/jama/).  Note that should JAMA be used, it needs to be specified in the `CLASSPATH` variable.  In addition, if used from within a `.jar`, the `jama.path` property must be set to the jar file.
  * [COLT] (http://acs.lbl.gov/~hoschek/colt/)   Note that should COLT be used, it needs to be specified in the `CLASSPATH` variable.  In addition, if used from within a `.jar`, the `colt.path` property must be set to the jar file.
 
-All S-Space implementations are permitted to use any of the tools above.  However, note that each has its own scalability limitations.  We recommend SVDLIBC as it is the most scalable option.  Additionally, any user of S-Space releases are only required to have at least one of the implementations install.
+
+All S-Space implementations are permitted to use any of the tools above.  However, note that each has its own scalability limitations.  We recommend SVDLIBC as it is the most scalable option.  Additionally, any user of S-Space releases are only required to have at least one of the implementations installed.
+
+### Notes about the implementations ###
+ * We also currently bundle `SVDLIBJ`, a Java port of `SVDLIBC`, but it has unpredictable behavior depending the the number of requested dimensions, so we recommend against using it.
+ * If JAMA or COLT are to be used, they need to be specified in the `CLASSPATH` variable.  If you wish to use these methods in a S-Space model by invoking a jar, you will need to specify the system property `jama.path` or `colt.path` to point to the appropriate jar.  To set this on the command-line, use `-Djama.path=<.jar location>`.
+ * The S-Space implementation will work with any of these implementations.  However, note that each has its own scalability limitations.  We recommend SVDLIBC as it is the most scalable option.  However, our performance tests have shown that SVDLIBJ performs around ~92% as fast as SVDLIBC (when compiled with icc on a core2 processor), which is fairly competitive (although it gives incorrect results for some dimensions).
 
 ## Using SVD in an S-Space
 
-The Interface to the various SVD implementations is designed to be as worry free as possible for S-Space developers.  As long as the S-Space has saved it's matrix in the form of `Matrix.java`, a utility `MatrixIO.java` is available which will readily transform the matrix into an appropriately formatted file for the SVD implementations.  There are several formats which we support, each of which have their own advantages and disadvantages:
-
- * [SVDLIBC_SPARSE_TEXT] (http://tedlab.mit.edu/~dr/svdlibc/SVD_F_ST.html)
- * [SVDLIBC_DENSE_TEXT] (http://tedlab.mit.edu/~dr/svdlibc/SVD_F_DT.html) 
- * [SVDLIBC_SPARSE_BINARY] (http://tedlab.mit.edu/~dr/svdlibc/SVD_F_SB.html) 
- * [SVDLIBC_DENSE_BINARY] (http://tedlab.mit.edu/~dr/svdlibc/SVD_F_DB.html) 
- * [MATLAB_SPARSE] (http://bebop.cs.berkeley.edu/smc/formats/matlab.html) 
- * DENSE_TEXT, Each row has it's own line, with all column values specified
- * [CLUTO_DENSE_TEXT] (http://glaros.dtc.umn.edu/gkhome/fetch/sw/cluto/manual.pdf)  (same format as matlab dense text)
- * [CLUTO_SPARSE_TEXT] (http://glaros.dtc.umn.edu/gkhome/fetch/sw/cluto/manual.pdf) 
-
-The S-Space implementation should make an informed decision based on the sparseness of it's data in order save disk space.  
-
-A sample usage of `MatrixIO.java` would be:
-
-    MatrixIO.writeMatrix(myMatrix, myResultFile, Format.SVDLIBC_SPARSE_TEXT)
-
-The final step is to then to run the svd using `SVD.java` with a command such as:
-
-    SVD.svd(myResultFile, Algorithm.SVDLIBC, Format.MATLAB_SPARSE, 300)
-
-which states that the `myResultFile` is in the `MATLAB_SPARSE` format, but the `SVDLIBC` implementation is desired, with a reduction down to 300 dimensions.  `SVD.java` will automagically reformat the input file into the most appropriate format for the desired svd implementation, and run the given algorithm.  Optionally, one can specify that any implementation can be used, in which case it will try each one until the svd is correctly computed.
+S-Space implementations can use the SVD through the [`MatrixFactorization`] (http://fozziethebeat.github.com/S-Space/apidocs/edu/ucla/sspace/matrix/MatrixFactorization.html) interface.  Simply choose an [implementation](http://fozziethebeat.github.com/S-Space/apidocs/edu/ucla/sspace/matrix/factorization/package-frame.html) that you have installed, or even easier, call `SVD.getFastestAvailableFactorization()`, which will return the fastest available implemenation.
