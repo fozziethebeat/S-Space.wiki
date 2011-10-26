@@ -19,24 +19,9 @@ The current S-Space implementation of LSA is captured in two files.  `LatentSema
 
 Our LSA implementation requires installation of a [Singular Value Decomposition] (/fozziethebeat/S-Space/wiki/SingularValueDecomposition) method.
 
-== Preprocessing the word-document matrix ==
+## Running LSA from the command-line ##
 
-Many studies have shown that preprocessing the word-document matrix can improve the resulting word semantics.  The S-Space package provides three preprocessing classes that are commonly used:
-
-  * Log-Entropy - {{{LogEntropyTransform.java}}}.
-  * Term-Frequency Inverse Document-Frequency - {{{TfIdfTransform.java}}}.  See the Wikipedia [http://en.wikipedia.org/wiki/Tf%E2%80%93idf page] for details.
-  * None - {{{NoTransform.java}}}.  Does nothing to the matrix.
-
-In addition, the S-Space implementation also provides the ability for users to provide their own transformation.  Users can implement the {{{MatrixTransformer}}} interface, and specify their class as the transform that LSA should use.
-
-For further details of preprocessing, see the following two papers:
-
-  *  S. Dumais, “Enhancing performance in latent semantic indexing (LSI) retrieval,” Bellcore, Morristown (now Telcordia Technologies), Tech. Rep. TM-ARH-017527, 1990.
-  * P. Nakov, A. Popova, and P. Mateev, “Weight functions impact on LSA performance,” in _Proceedings of the EuroConference Recent Advances in Natural Language Processing, (RANLP’01)_, 2001, pp. 187–193. 
-
-== Running LSA from the command-line ==
-
-LSA can be invoked either using {{{java edu.ucla.sspace.mains.LSAMain}}} or through the jar release {{{java -jar lsa.jar}}}.  Both ways are equivalent.
+LSA can be invoked either using `java edu.ucla.sspace.mains.LSAMain` or through the jar release `java -jar lsa.jar`  Both ways are equivalent.
 
 We provide the following options for changing the behavior of LSA.  For standard options, see [Mains](/fozziethebeat/S-Space/wiki/Mains).
 
@@ -56,26 +41,27 @@ The LSA program is the definitive authority on the current set of options and th
 
 Generates a simple .sspace file with the default 300 dimensions.
 
-   java -jar lsa.jar -d corpus.txt  my-lsa-output.sspace
+    java -jar lsa.jar -d corpus.txt  my-lsa-output.sspace
 
 Has the JVM use 4GB of ram when performing LSA (more ram is almost always better)
 
-   java -Xmx8g -jar lsa.jar -d corpus.txt my-lsa-output.sspace
+    java -Xmx8g -jar lsa.jar -d corpus.txt my-lsa-output.sspace
 
 Removes stop words from the corpus while processing.  (Note: LSA doesn't do this in the original papers)
 
-   java -Xmx8g -jar lsa.jar -d corpus.txt -F exclude=stopwords.txt my-lsa-output-no-stopwords.sspace
+    java -Xmx8g -jar lsa.jar -d corpus.txt -F exclude=stopwords.txt my-lsa-output-no-stopwords.sspace
 
 Generates an LSA space with 500 dimensions
 
-   java -Xmx8g -jar lsa.jar -d corpus.txt -n 500 my-lsa-output-500dim.sspace
+    java -Xmx8g -jar lsa.jar -d corpus.txt -n 500 my-lsa-output-500dim.sspace
 
 Generates an LSA space with known compound words
 
-   java -Xmx8g -jar lsa.jar -d corpus.txt -C my-list-of-ngrams.txt my-lsa-output-with-ngrams.sspace
+    java -Xmx8g -jar lsa.jar -d corpus.txt -C my-list-of-ngrams.txt my-lsa-output-with-ngrams.sspace
 
 Runs LSA with SVDLIBJ specifically (Note: the algorithm choice shouldn't affect the final vector values - only the runtime of LSA)
-   java -Xmx8g -jar lsa.jar -d corpus.txt -S SVDLIBJ my-lsa-output.sspace
+
+    java -Xmx8g -jar lsa.jar -d corpus.txt -S SVDLIBJ my-lsa-output.sspace
 
 ## Acknowledgments ##
 
