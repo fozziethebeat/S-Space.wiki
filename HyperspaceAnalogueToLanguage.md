@@ -10,7 +10,7 @@ Typically, the all of the co-occurrence information is used to build semantic ve
 
 For more information on HAL, the following paper is the source of this algorithm:
 
-    * Lund, K., & Burgess, C. (1996). Producing high-dimensional semantic spaces from lexical co-occurrence. Behavior Research Methods, Instrumentation, and Computers, 28, 203-208. Available [here] (http://locutus.ucr.edu/reprintPDFs/lb96brmic.pdf). 
+ * Lund, K., & Burgess, C. (1996). Producing high-dimensional semantic spaces from lexical co-occurrence. Behavior Research Methods, Instrumentation, and Computers, 28, 203-208. Available [here] (http://locutus.ucr.edu/reprintPDFs/lb96brmic.pdf). 
 
 See [here] (http://locutus.ucr.edu/Reprints.html)  for additional papers that use HAL.
 
@@ -18,7 +18,7 @@ See [here] (http://locutus.ucr.edu/Reprints.html)  for additional papers that us
 
 We provide the following options for changing the behavior of HAL.
 
-    * `-s`, `--windowSize=INT` how many words to consider in each direction
-    * `-r`, `--retain=INT` how many column dimensions to retain in the final word co-occurrence matrix. The retained columns will be those that provide the most information for distinguishing the semantics of the words. Unlike the --threshold option, this specifies a hard limit for how many to retain. This option may not specified at the same time as --threshold
-    * `-h`, `--threshold=DOUBLE` the minimum information theoretic entropy a word must have to be retained in the final word co-occurrence matrix. This option may not be used at the same time as --retain.
-    * `-W`, `--weighting=CLASS` the fully qualified name of a `WeightingFunction` implementation.  HAL traditionally uses a ramped, linear weighting where those words occurring closets receive more weight, with a linear decrease based on distance. 
+  * `-s`, `--windowSize=INT` how many words to consider in each direction
+  * `-r`, `--retain=INT` how many column dimensions to retain in the final word co-occurrence matrix. The retained columns will be those that provide the most information for distinguishing the semantics of the words. Unlike the --threshold option, this specifies a hard limit for how many to retain. This option may not specified at the same time as --threshold
+  * `-h`, `--threshold=DOUBLE` the minimum information theoretic entropy a word must have to be retained in the final word co-occurrence matrix. This option may not be used at the same time as --retain.
+  * `-W`, `--weighting=CLASS` the fully qualified name of a `WeightingFunction` implementation.  HAL traditionally uses a ramped, linear weighting where those words occurring closets receive more weight, with a linear decrease based on distance. 
