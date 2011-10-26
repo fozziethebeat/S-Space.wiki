@@ -15,8 +15,9 @@ The algorithm requires a search engine with a very large corpus of text and a br
 LRA takes as input a set of word pairs, and constructs a matrix that can be used to find the relational similarity between any two word pairs.
 
 For more information on Latent Relational Analysis and its implementation, see the following papers:
-  * Peter D. Turney (2004). Human-Level Performance on Word Analogy Questions by Latent Relational Analysis. Available [http://iit-iti.nrc-cnrc.gc.ca/iit-publications-iti/docs/NRC-47422.pdf here]
-  * Peter D. Turney (2005). Measuring Semantic Similarity by Latent Relational Analysis. Available [http://portal.acm.org/citation.cfm?id=1174523 here] 
+
+  * Peter D. Turney (2004). Human-Level Performance on Word Analogy Questions by Latent Relational Analysis. Available [here] http://iit-iti.nrc-cnrc.gc.ca/iit-publications-iti/docs/NRC-47422.pdf)
+  * Peter D. Turney (2005). Measuring Semantic Similarity by Latent Relational Analysis. Available [here]  [http://portal.acm.org/citation.cfm?id=1174523)
 
 ## LRA Implementation ##
 
