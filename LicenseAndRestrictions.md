@@ -1,7 +1,6 @@
-#summary License and Restrictions information for the S-Space package
-#labels license
+# License and Restrictions 
 
-= Introduction =
+## Introduction ##
 
 The S-Space package is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License version 2 as published by the Free Software Foundation and distributed hereunder to you.
 
@@ -11,10 +10,10 @@ You should have received a copy of the GNU General Public License along with thi
 
 S-Space files are copyrighted the original author of the file.  Full copyright information is provided in each file's header.
 
-= Restrictions =
+## Restrictions ##
 
 We ask that if you use the S-Space package as a part of an academic paper, you please cite the following:
 
-David Jurgens and Keith Stevens, (2010). The S-Space Package: An Open Source Package for Word Space Models.  In _System Papers of the Association of Computational Linguistics_.  
+David Jurgens and Keith Stevens, (2010). The S-Space Package: An Open Source Package for Word Space Models.  In *System Papers of the Association of Computational Linguistics*.  
 
-An online version of the paper is available [http://cs.ucla.edu/~jurgens/papers/jurgens_and_stevens_2010_S-Space_Package.pdf here]
+An online version of the paper is available [here] (http://cs.ucla.edu/~jurgens/papers/jurgens_and_stevens_2010_S-Space_Package.pdf)
