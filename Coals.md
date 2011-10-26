@@ -14,7 +14,7 @@ The current S-Space implementation of Coals is captured in two files.  `Coals.ja
 
 ## Software Requirements ##
 
-Coals requires use of the SingularValueDecomposition interface.
+Coals requires that a [Singular Value Decomposion] (/fozziethebeat/S-Space/wiki/SingularValueDecomposition) method be installed.
 
 ### Running Coals from the command-line ###
 
@@ -30,6 +30,7 @@ We provide the following options for changing the behavior of Coals.  Standard o
 The program will then produce a file that contains the entire semantic space.  Each line in the file is formatted as follows:
 
   word name|value-1 value-2 ... value-N
+
 where N is the number of dimensions in the semantic space.
 
 ## Acknowledgments ##
