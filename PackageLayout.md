@@ -35,7 +35,7 @@ The S-Space Package is split up into three types of packages
 * [Latent Relational Analysis] (/fozziethebeat/S-Space/wiki/LatentRelationalAnalysis) : A relational analysis based semantic space.
 * [Latent Semantic Analysis] (/fozziethebeat/S-Space/wiki/LatentSemanticAnalysis) : A term by document based space that reduces the feature space by Singular Value Decomposition.  Perhaps the most well known Semantic Space.
 * [Nonlinear Semantic Spaces] (/fozziethebeat/S-Space/wiki/NonLinearSpace): Variations on HAL and LSA that reduce the feature spaces with non-linear reduction methods.
-* [Purandare] (/fozziethebeat/S-Space/wiki/Purandare) : An early first order word sense induction model.
+* [Purandare & Pedersen] (/fozziethebeat/S-Space/wiki/PurandareAndPedersen) : An early first order word sense induction model.
 * [Random Indexing] (/fozziethebeat/S-Space/wiki/RandomIndexing) : A co-occurrence space that automatically reduces the feature space by using index vectors
 * [Reflective Random Indexing] (/fozziethebeat/S-Space/wiki/ReflectiveRandomIndexing) : A Second order extention to Random Indexing. 
 * [Temporal Random Indexing] (/fozziethebeat/S-Space/wiki/TemporalRandomIndexing) : A temporal extension to Random Indexing that tracks semantic variations overtime.
