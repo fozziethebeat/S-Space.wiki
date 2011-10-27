@@ -33,6 +33,7 @@ user@machine$ ls
     bin  build.xml  classes  data  javadoc lib  licenses  src  test
 
 The directories contain the following information:
+
   * `data` - commonly used data files such as stop word lists
   * `lib` - libraries and dependencies
   * `opt` - optional code that extends the S-Space package
@@ -160,6 +161,7 @@ Many algorithms have certain constraints on how they process a corpus.  For exam
 There are many commonly used corpora, some free and other commercial.  If you don't have access to a corpus, we recommend the following for immediately getting started.
 
 *Free*
+
   * [The WaCKy Corpora] (http://wacky.sslmit.unibo.it/doku.php?id=corpora) - A large collection of blog postings that is available in several languages besides English.
   * [American National Corpus] (http://americannationalcorpus.org/)  - 15 million words of American English with part of speech tags
   * [The USENET Corpus] (http://www.psych.ualberta.ca/~westburylab/downloads/usenetcorpus.download.html)  - a corpus of 20 billion mostly English words from USENET posts, provided by Westbury Lab.  (22 gigabytes, compressed)
@@ -167,6 +169,7 @@ There are many commonly used corpora, some free and other commercial.  If you do
   * [Wikipedia snapshots] (http://en.wikipedia.org/wiki/Wikipedia_database)  - text and Wiki markup for all Wikipedia pages.
 
 *Non-Free*
+
   * [British National Corpus] (http://www.natcorp.ox.ac.uk/)  - This is an excellent quality corpus and has accompanying [word-sense disambiguation] (http://en.wikipedia.org/wiki/Word_sense_disambiguation)  information.
   * [GOV2] (http://ir.dcs.gla.ac.uk/test_collections/access_to_data.html)  - One of the largest corpora (426 gigabytes)
 
@@ -192,6 +195,7 @@ Not all of these steps will be used at once.  We encourage users to look at thei
 ### Inputting the Corpus ###
 
 Last, the corpus needs to be converted into a format that the S-Space package can read in.  We currently support three methods for reading corpora:
+
   * a single corpus file, the entire corpus is contained in a single file with one document per line
   * one file per document, a list is then generated for each file (document) in the corpus
   * a custom corpus reader, for each file specified, the reader will be asked to generate an iterator over documents.
