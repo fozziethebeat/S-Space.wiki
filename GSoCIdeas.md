@@ -46,15 +46,15 @@ How to get started:
 ## GSoC Project List ##
 
 
-<table cellpadding="5" border="1" cellspacing="2">
+<table  border="1" cellspacing="2">
 
 <tr>
-  <td>*Task*</td>
-  <td>*Difficulty*</td>
-  <td width="400">*Description*</td>
-  <td width="400">*Rationale*</td>
-  <td>*Ideal Deliverables*</td>
-  <td>*Skill Requirements*</td>
+  <td><i>Task</i></td>
+  <td><i>Difficulty</i></td>
+  <td width="400"><i>Description</i></td>
+  <td width="400"><i>Rationale</i></td>
+  <td><i>Ideal Deliverables</i></td>
+  <td><i>Skill Requirements</i></td>
 </tr>
 <tr>
   <td> Implement an interactive GUI for the S-Space Package </td>
@@ -66,23 +66,26 @@ How to get started:
 variety of semantic space algorithms.  With a GUI, users would be able to easily
 select one or more algorithms, run them, and then plug them into their
 application.  For a good example of an easy to use interface for a complex set
-of algorithms, see [Weka] (http://www.cs.waikato.ac.nz/ml/weka/) 's GUI.</td>
+of algorithms, see <a href="http://www.cs.waikato.ac.nz/ml/weka/">Weka</a> 's GUI.</td>
   
   <td>
 A GUI that exposes the ability to 
-
-  * load and filter input corpora (e.g. remove [stop words] (http://en.wikipedia.org/wiki/Stop_words) ) using features provided by S-Space Package,
-  * run all of the semantic-space building algorithms, with algorithm-specific options for customizing them build,
-  * analyze the resulting semantic space and interact with it, much like how the SemanticSpaceExporer tool operates on the command line, and
-  * plug in new algorithms easily to let researchers rapidly prototype.
+  <ul>
+    <li>load and filter input corpora (e.g. remove <a href="http://en.wikipedia.org/wiki/Stop_words">[stop words</a>) using features provided by S-Space Package,
+    <li> run all of the semantic-space building algorithms, with algorithm-specific options for customizing them build,
+    <li> analyze the resulting semantic space and interact with it, much like how the SemanticSpaceExporer tool operates on the command line, and
+    <li> plug in new algorithms easily to let researchers rapidly prototype.
+  </ul>
   </td>
 
   <td> 
 
-  * Java 
-  * Familiarity with GUI Design 
-  * Swing / AWT 
-  * A strong desire to make software "Just Work"
+  <ul>
+    <li> Java 
+    <li> Familiarity with GUI Design 
+    <li> Swing / AWT 
+    <li> A strong desire to make software "Just Work"
+  </ul>
   </td>
 </tr>
 
