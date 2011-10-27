@@ -30,7 +30,7 @@ The S-Space Package is split up into three types of packages
 * [Dependency Vector Space] (/fozziethebeat/S-Space/wiki/DependencyVectorSpace) : A dependency tree based co-occurrence Semantic Space.
 * [Explicit Semantic Analysis] (/fozziethebeat/S-Space/wiki/ExplicitSemanticAnalysis) : An extension to the Vector Space Model that allows for summaries of new documents.
 * [Grefenstette] (/fozziethebeat/S-Space/wiki/Grefenstette) : An early co-occurrence based Semantic Space that extracts occurrences from parse trees. 
-* [Hyperspace Analogue To Language] (/fozziethebeat/S-Space/wiki/HyperAnalogToLanguage): A word-occurence space that encodes word ordering.
+* [Hyperspace Analogue To Language] (/fozziethebeat/S-Space/wiki/HyperspaceAnalogueToLanguage): A word-occurence space that encodes word ordering.
 * [Incremental Semantic Space] (/fozziethebeat/S-Space/wiki/IncrementalSemanticSpace) : A second order index vector based co-occurence space.
 * [Latent Relational Analysis] (/fozziethebeat/S-Space/wiki/LatentRelationalAnalysis) : A relational analysis based semantic space.
 * [Latent Semantic Analysis] (/fozziethebeat/S-Space/wiki/LatentSemanticAnalysis) : A term by document based space that reduces the feature space by Singular Value Decomposition.  Perhaps the most well known Semantic Space.
