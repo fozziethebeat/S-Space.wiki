@@ -14,7 +14,7 @@ The S-Space Package is split up into three types of packages
 
 ## Interfaces and Tools 
 * [Common] (/fozziethebeat/S-Space/wiki/Common): The core interface for all Semantic Space implementations, abstract S-Space implementations and serialization utilities, and a collection of Similarity metrics.
-* [Common] (/fozziethebeat/S-Space/wiki/Clustering) Clustering: A collection of interfaces and implmentations for clustering algorithms.
+* [Clustering] (/fozziethebeat/S-Space/wiki/Clustering): A collection of interfaces and implmentations for clustering algorithms.
 * [Dependency] (/fozziethebeat/S-Space/wiki/Dependency) : A tools for interacting with dependency parsed corpora and dependency parse trees.
 * [Basis] (/fozziethebeat/S-Space/wiki/Basis): A collection tools for mapping features to unique indices.
 * [Index] (/fozziethebeat/S-Space/wiki/Index): A collection of tools for generating index vectors that represent terms in a reduced sub-space.
