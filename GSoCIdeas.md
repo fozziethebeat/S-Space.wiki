@@ -1,7 +1,7 @@
-#summary A list of Google Summer of Code project ideas
-#labels GSoC
+# Google Summer of Code project ideas
 
-= Introduction =
+
+## Introduction ##
 
 This is the ideas page for Google Summer of Code.  We have listed a handful of interesting project ideas that would benefit not only the S-Space package, but the many researchers that use the package for their projects worldwide.  Our key goals are to make the package more useful, more flexible, and more reliable.  
  Our projects are designed to give you a taste for both high quality development and exposure to interesting research questions.  We want to feed for your passion for development and research with interesting, challenging and meaningful projects!
@@ -9,37 +9,41 @@ This is the ideas page for Google Summer of Code.  We have listed a handful of i
 This list is just an overview of some major projects that the team has been thinking of doing.  If any interest you or you would like more information on any of them, please send us an email our development list s-space-research-dev@googlegroups.com.  Also, this list is not comprehensive, if you have any ideas beyond what we've listed, we're very interested to hear them, so please share any other ideas you have via the mailing list, and we can find a way to turn the idea into a full GSoC project.
 
 New things you will learn as a part of working with us:
+
   * Industrial-quality Java development with a focus on scalability, memory efficiency and concurrency
-  * All about the [http://en.wikipedia.org/wiki/Distributional_hypothesis Distributional Hypothesis] and [http://en.wikipedia.org/wiki/Statistical_semantics distributional semantics]
-  * New and interesting ideas in [http://en.wikipedia.org/wiki/Natural_language_processing Natural Language Processing] and [http://en.wikipedia.org/wiki/Computational_linguistics Computational Linguistics]
+  * All about the [Distributional Hypothesis]  (http://en.wikipedia.org/wiki/Distributional_hypothesis) and [ distributional semantics] (http://en.wikipedia.org/wiki/Statistical_semantics)
+  * New and interesting ideas in [Natural Language Processing] (http://en.wikipedia.org/wiki/Natural_language_processing)  and [Computational Linguistics] (http://en.wikipedia.org/wiki/Computational_linguistics)
 
 Tools you will learn in your projects (if you didn't know them already)
-  * [http://ant.apache.org/ Ant]
-  * [http://subversion.tigris.org/ Subversion]
-  * [http://java.sun.com/developer/technicalArticles/J2SE/concurrency/ Concurrent] Java programming
-  * Writing unit tests with [http://www.junit.org/ jUnit]
+
+  * [Maven] (http://ant.apache.org/)
+  * [Git] (http://git-scm.com/)
+  * [Concurrent] (http://java.sun.com/developer/technicalArticles/J2SE/concurrency/)  Java programming
+  * Writing unit tests with [jUnit] (http://www.junit.org/) 
 
 Things you can expect from us:
+
   * Guidance to help you select your project and future directions.  We want you have a clear vision of what you're getting into and hopefully a lot of excitement as well.
   * Full support via email, IM, and IRC for all your questions to ensure you are able to keep making progress.  Getting stuck or not knowing what to do next is frustrating; we want your development experience to be both fun and challenging!
   * Constant encouragement.  Your work really matters to researchers around the world and we want you to know it.
   * Respect for your passion and development skills.  
 
 How to get started:
-  # Read up on [http://en.wikipedia.org/wiki/Statistical_semantics distributional semantics] to get an idea of what we do and what kinds of problems people are solving with the S-Space Package.
-  # Download or check out the latest source code
-  # Join our mailing list, s-space-research-dev@googlegroups.com
-  # Download a corpus to play around with some of the algorithms.  A `txt` version of one of Project Gutenberg's [http://www.gutenberg.org/browse/scores/top top 100 books] makes a great start.  (If you have some space available the [http://americannationalcorpus.org/OANC/index.html#download Open American Corpus] or a [http://download.wikimedia.org/enwiki/latest/enwiki-latest-pages-articles.xml.bz2 Wikipedia snapshot] make for interesting corpora.) 
-  # Run any of the algorithms over your corpus to build a semantic space.  Load it into [http://code.google.com/p/airhead-research/wiki/SemanticSpaceExplorer SemanicSpaceExplorer] and see what you can discover.
+
+  * Read up on [distributional semantics] (http://en.wikipedia.org/wiki/Statistical_semantics) to get an idea of what we do and what kinds of problems people are solving with the S-Space Package.
+  * Download or check out the latest source code
+  * Join our mailing list, s-space-research-dev@googlegroups.com
+  * Download a corpus to play around with some of the algorithms.  A `txt` version of one of Project Gutenberg's [top 100 books] (http://www.gutenberg.org/browse/scores/top) makes a great start.  (If you have some space available the [Open American Corpus] (http://americannationalcorpus.org/OANC/index.html#download) or a [Wikipedia snapshot] (http://download.wikimedia.org/enwiki/latest/enwiki-latest-pages-articles.xml.bz2)  make for interesting corpora.) 
+  * Run any of the algorithms over your corpus to build a semantic space.  Load it into [SemanicSpaceExplorer] (http://code.google.com/p/airhead-research/wiki/SemanticSpaceExplorer) and see what you can discover.
     * Do the neighbors of words seem to capture some related properties? 
     * Are neighbors synonyms or are they related in a different way?  
     * How does word frequency affect your results?  
     * How do the neighbors change between different algorithms?
-  # If you're feeling ambitious, consider reading Turney and Pantel's (2010) [http://www.patrickpantel.com/cgi-bin/web/tools/getfile.pl?type=paper&id=2010/jair10.pdf survey] of the different distributional approaches.  This will provide more context for what you might be working on, but don't feel obligated to read all of it. :)
-  # Email us!  We love to hear from our users.
+  * If you're feeling ambitious, consider reading Turney and Pantel's (2010) [survey] (http://www.patrickpantel.com/cgi-bin/web/tools/getfile.pl?type=paper&id=2010/jair10.pdf)  of the different distributional approaches.  This will provide more context for what you might be working on, but don't feel obligated to read all of it. :)
+  * Email us!  We love to hear from our users.
   
 
-= GSoC Project List =
+## GSoC Project List ##
 
 
 <table cellpadding="5" border="1" cellspacing="2">
@@ -62,21 +66,23 @@ How to get started:
 variety of semantic space algorithms.  With a GUI, users would be able to easily
 select one or more algorithms, run them, and then plug them into their
 application.  For a good example of an easy to use interface for a complex set
-of algorithms, see [http://www.cs.waikato.ac.nz/ml/weka/ Weka]'s GUI.</td>
+of algorithms, see [Weka] (http://www.cs.waikato.ac.nz/ml/weka/) 's GUI.</td>
   
   <td>
 A GUI that exposes the ability to 
-  # load and filter input corpora (e.g. remove [http://en.wikipedia.org/wiki/Stop_words stop words]) using features provided by S-Space Package,
-  # run all of the semantic-space building algorithms, with algorithm-specific options for customizing them build,
-  # analyze the resulting semantic space and interact with it, much like how the SemanticSpaceExporer tool operates on the command line, and
-  # plug in new algorithms easily to let researchers rapidly prototype.
+
+  * load and filter input corpora (e.g. remove [stop words] (http://en.wikipedia.org/wiki/Stop_words) ) using features provided by S-Space Package,
+  * run all of the semantic-space building algorithms, with algorithm-specific options for customizing them build,
+  * analyze the resulting semantic space and interact with it, much like how the SemanticSpaceExporer tool operates on the command line, and
+  * plug in new algorithms easily to let researchers rapidly prototype.
   </td>
 
   <td> 
-  # Java 
-  # Familiarity with GUI Design 
-  # Swing / AWT 
-  # A strong desire to make software "Just Work"
+
+  * Java 
+  * Familiarity with GUI Design 
+  * Swing / AWT 
+  * A strong desire to make software "Just Work"
   </td>
 </tr>
 
@@ -90,9 +96,9 @@ of distances, angles, vectors, etc.  This project seeks to extend this idea
 by visualizing a Semantic Space model as a graph.  The project will start
 with the idea of visualizing the space by representing words as vertices and
 connecting nearby neighbors with edges.  We then would like to add support
-for [http://en.wikipedia.org/wiki/Community_structure community detection]
+for [community detection] (http://en.wikipedia.org/wiki/Community_structure) 
 to help group related words into semantic categories.  Our target graph
-visualization platform is [http://gephi.org/ Gelphi] 
+visualization platform is [Gelphi]  (http://gephi.org/) 
   </td>
   <td> The complete structure of Semantic Space models is currently hard to
 visualize using a command-line interface.  By visualizing these spaces as
@@ -104,15 +110,16 @@ researchers assess global properties of the space, such as its conceptual
 organization.
   </td>
   <td> 
- # Integration with Gephi to display a semantic space as a graph 
- # Different community detection algorithms implemented for the graph. (This can be as easy (e.g. [http://en.wikipedia.org/wiki/Minimum_cut min-cut]) difficult (e.g. [http://en.wikipedia.org/wiki/Clique_percolation_method clique percolation]) as you would like.  You can also implement more than one if you choose.) 
- # Integration with Gephi to display community structure 
+
+ * Integration with Gephi to display a semantic space as a graph 
+ * Different community detection algorithms implemented for the graph. (This can be as easy (e.g. [min-cut] (http://en.wikipedia.org/wiki/Minimum_cut)) or as difficult (e.g. [clique percolation] (http://en.wikipedia.org/wiki/Clique_percolation_method)) as you would like.  You can also implement more than one if you choose.) 
+ * Integration with Gephi to display community structure 
   </td>
 
   <td>
-  # Java 
-  # Familiarity with Gephi or other graphing software 
-  # Familiarity with graph data structures and algorithms 
+  * Java 
+  * Familiarity with Gephi or other graphing software 
+  * Familiarity with graph data structures and algorithms 
 
   </td>
 </tr>
@@ -127,7 +134,7 @@ network bandwidth.  This project focuses on exposing semantic space data as
 a network application.  Users can query the different semantic spaces with
 remote method calls to access information much like they would if the data
 was local.  Our target platform for this is
-[https://appengine.google.com/start Google app engine].
+[Google app engine] (https://appengine.google.com/start) .
   </td>
   <td>
 This project aims at increasing the accessibility of semantic space data.
@@ -140,16 +147,16 @@ using the data in other web-apps.
   
   <td>
 
-  # A simple web service that can expose the contents of a semantic space via method call 
-  # A client-side API in both Java and Javascript for clients to access the data 
-  # Additional functionality for requesting the semantic space data in pre-processed forms, e.g. select 100 neighbors and cluster them. 
+  * A simple web service that can expose the contents of a semantic space via method call 
+  * A client-side API in both Java and Javascript for clients to access the data 
+  * Additional functionality for requesting the semantic space data in pre-processed forms, e.g. select 100 neighbors and cluster them. 
 
   </td>
   <td>
 
-  # Java 
-  # Familiarity with networking or remote API calls 
-  # Javascript experience is a plus. 
+  * Java 
+  * Familiarity with networking or remote API calls 
+  * Javascript experience is a plus. 
 
   </td>
 </tr>
@@ -157,10 +164,10 @@ using the data in other web-apps.
 <tr>
   <td> Implement new clustering algorithms</td>
   <td> Medium-High </td>
-  <td> [http://en.wikipedia.org/wiki/Cluster_analysis Clustering] is fundamental
+  <td> [Clustering] (http://en.wikipedia.org/wiki/Cluster_analysis)  is fundamental
 to many data applications and is often essential in analyzing data.  The S-Space
 package is currently integrating a variety of innovative and efficient
-clustering algorithms such as [http://en.wikipedia.org/wiki/Hierarchical_clustering hierarchical] clustering and [http://en.wikipedia.org/wiki/Cluster_analysis#Spectral_clustering spectral] clustering.  Our ultimate goal is to provide a robust, _diverse_
+clustering algorithms such as [hierarchical] (http://en.wikipedia.org/wiki/Hierarchical_clustering)  clustering and [spectral] (http://en.wikipedia.org/wiki/Cluster_analysis#Spectral_clustering) clustering.  Our ultimate goal is to provide a robust, *diverse*
 library of algorithms for researchers to use in analyzing data.  Your task would
 be to select one or more clustering algorithms and implement them according to
 our clustering API.  This ensures that other researchers can easily assimilate
@@ -177,18 +184,18 @@ more relations both within the word spaces and in broader research areas.
 
   <td>
 
-  # One or more clustering algorithms implemented to match the Clustering interface.
-  # An analysis of each algorithm's performance and scalability on co-occurrence data
-  # A multi-threaded and/or Hadoop-based implementation of the same algorithm (stretch goal)
+  * One or more clustering algorithms implemented to match the Clustering interface.
+  * An analysis of each algorithm's performance and scalability on co-occurrence data
+  * A multi-threaded and/or Hadoop-based implementation of the same algorithm (stretch goal)
 
   </td>
   <td>
 
-  # Java 
-  # Computer Science Theory 
-  # Familiarity with machine learning 
-  # Linear algebra is a plus 
-  # Concurrent programming is a big plus 
+  * Java 
+  * Computer Science Theory 
+  * Familiarity with machine learning 
+  * Linear algebra is a plus 
+  * Concurrent programming is a big plus 
 
   </td>
 </tr>
@@ -210,19 +217,19 @@ their setup fully utilize the S-Space package. </td>
   
   <td> 
 
-  # Extend the current Hadoop infrastucture in the S-Space Package to easily work with new algorithms.
-  # Implement HAL as an easy first start
-  # Implement BEAGLE as a second case
-  # Extend the Hadoop infrastructure to distribute other computationally intensive operations, such as finding the nearest-neighbor in a large semantic space or computing an affinity matrix.
+  * Extend the current Hadoop infrastucture in the S-Space Package to easily work with new algorithms.
+  * Implement HAL as an easy first start
+  * Implement BEAGLE as a second case
+  * Extend the Hadoop infrastructure to distribute other computationally intensive operations, such as finding the nearest-neighbor in a large semantic space or computing an affinity matrix.
 
   </td>
 
 
   <td> 
 
-  # Java 
-  # Familiarity with concurrent and/or distributed programming (Hadoop is a plus) 
-  # Access to a Hadoop server is a definite plus 
+  * Java 
+  * Familiarity with concurrent and/or distributed programming (Hadoop is a plus) 
+  * Access to a Hadoop server is a definite plus 
 
   </td>
 </tr>
