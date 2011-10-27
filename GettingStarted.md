@@ -19,7 +19,7 @@ There are many types of semantic space algorithms that move beyond the simple co
   * performing dimensionality reduction on the co-occurrence matrix, e.g. [SVD] (/fozziethebeat/S-Space/wiki/SingularValueDecomposition)
   * identifying patterns between *pairs* of words
 
-The S-Space package provides a uniform framework in which to implement *all* of these algorithms and their specific parameters, easily and correctly.  Furthermore, the package also provides facilities for evaluating a semantic space against commonly used benchmarks such as the [ESL synonym questions] (http://www.aclweb.org/aclwiki/index.php?title=ESL_Synonym_Questions_(State_of_the_art)) or comparing similarity with the human [word similarity (http://www.cs.technion.ac.il/~gabr/resources/data/wordsim353/) judgments gathered by Finkelstein et al. (2002).
+The S-Space package provides a uniform framework in which to implement *all* of these algorithms and their specific parameters, easily and correctly.  Furthermore, the package also provides facilities for evaluating a semantic space against commonly used benchmarks such as the [ESL synonym questions] (http://www.aclweb.org/aclwiki/index.php?title=ESL_Synonym_Questions_(State_of_the_art)) or comparing similarity with the human [word similarity] (http://www.cs.technion.ac.il/~gabr/resources/data/wordsim353/) judgments gathered by Finkelstein et al. (2002).
 
 ## Getting and Building the Code ##
 
@@ -39,7 +39,7 @@ The directories contain the following information:
   * `src` - all of the source code for the S-Space package
   * `test` - all of the unit-test code
 
-The S-Space package uses [Apache Maven]http://maven.apache.org/  to build the project.  All of the classes can be compiled with:
+The S-Space package uses [Apache Maven] (http://maven.apache.org/)  to build the project.  All of the classes can be compiled with:
 
     user@machine$ ./add_non_maven-jars.sh
     user@machine$ mvn compile 
