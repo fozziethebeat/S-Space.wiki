@@ -11,6 +11,6 @@ The Document interface, and it's iterators and implemented classes provides a un
 
 In all cases, these iterators expect unstructured documents, meaning that there should only be the document text, and nothing else.  CSV files are not currently supported.  In addition to these, a `WordIterator` is provided, such that it will automagically tokenize a `BufferedReader` and provided an iterator for each word read.
 
-Each document is treated as a sequence of tokens.  Algorithms in the S-Space package are designed to tokenize *all* documents according to the [Tokenizing tokenizing] rules specified by the user.  This means that regardless of how the document is loaded, a document will tokenized in the same manner.  No attempt is made to treat any of the tokens in the document with special meaning, e.g. no document labels, numbers or directives.  
+Each document is treated as a sequence of tokens.  Algorithms in the S-Space package are designed to tokenize *all* documents according to the [tokenizing] (/fozziethebeat/S-Space/wiki/Tokenizing ) rules specified by the user.  This means that regardless of how the document is loaded, a document will tokenized in the same manner.  No attempt is made to treat any of the tokens in the document with special meaning, e.g. no document labels, numbers or directives.  
 
 In general, we assume that any preprocessing required has been done prior to input, *or* is performed as a part of the [tokenizing] (/fozziethebeat/S-Space/wiki/Tokenizing)  process.
