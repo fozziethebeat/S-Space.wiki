@@ -58,4 +58,16 @@ This Wiki needs to be updated
 | no 
 | yes
 | [http://aclweb.org/aclwiki/index.php?title=CBC link]
+|-
+| StreEmer 
+| no 
+| yes 
+| yes
+| 
+|-
+| Fast Streaming K-Means 
+| no 
+| yes 
+| yes 
+| [http://web.engr.oregonstate.edu/~shindler/papers/FastKMeans_nips11.pdf link] 
 |}
