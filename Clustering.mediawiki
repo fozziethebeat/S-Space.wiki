@@ -67,7 +67,7 @@ This Wiki needs to be updated
 |-
 | Fast Streaming K-Means 
 | no 
-| yes 
-| yes 
+| yes* (actual K may vary) 
+| no 
 | [http://web.engr.oregonstate.edu/~shindler/papers/FastKMeans_nips11.pdf link] 
 |}
