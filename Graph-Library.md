@@ -1,10 +1,10 @@
 # Overview
 
-Linguistic information can often be modeled using graphs.  For example, words may be vertices and edges may represent associates between words.  The S-Space Package includes a robust, low-memory, high performance graph library for easily and scalably modeling large graphs.
+Linguistic information can often be modeled using graphs.  For example, words may be vertices and edges may represent associates between words.  The S-Space Package includes a robust, low-memory, high performance graph library for easily and scalably modeling large graphs.  This library is focused on algorithmic operations on high-dimensional, sparse graphs, with additional support for multigraphs.
 
 # Objectives
 
-While there are many other Java graph libraries available ([Jung](http://jung.sourceforge.net/), [Gephi](http://gephi.org/)), we implemented a separate package to achieve the following objectives, which are not currently met:
+While there are many other Java graph libraries available (e.g., [Jung](http://jung.sourceforge.net/), [Gephi](http://gephi.org/), or [JGraphT](http://jgrapht.org/)), we implemented a separate package to achieve the following objectives, which are not currently met:
 
 1. Support for [multigraphs](http://en.wikipedia.org/wiki/Multigraph) networks, where nodes are connected by one or more _distinct_ relationships.
 
@@ -29,3 +29,5 @@ The S-Space Package graph library features several features not found elsewhere.
 # Examples
 
 _forthcoming._
+
+For more information, see the [edu.ucla.sspace.graph package](http://fozziethebeat.github.com/S-Space/apidocs/edu/ucla/sspace/graph/package-summary.html) and its subpackages.
