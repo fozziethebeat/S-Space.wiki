@@ -234,3 +234,8 @@ A modified semantic space can be compared against the original. This may be done
     }
 
 Generally you are not concerned with the entire collection of words in the sspace, but only the well defined ones (frequently used, non stop words). To manually inspect an sspace try using the [Semantic Space Explorer](/fozziethebeat/S-Space/wiki/SemanticSpaceExplorer).
+
+## A few tips
+
+  * When testing your out an algorithm, use at least 100 test documents with a variety of words
+  * For algorithms that reduce the dimensionality, like LSA, set the number of dimensions to be less than the number of words and the number of documents in your test corpus.
