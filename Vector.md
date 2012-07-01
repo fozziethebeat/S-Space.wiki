@@ -23,7 +23,7 @@ As a simple example, consider adding two `DoubleVector`s together.  If both vect
         b.add(i, a.get(i));
 
 
-And if one vector, say `a<`, is sparse, the code may look like this:
+And if one vector, say `a`, is sparse, the code may look like this:
 
     SparseDoubleVector a = ...
     DoubleVector b = ...
@@ -37,7 +37,7 @@ The `getNonZeroIndices` method can save a great deal of computation by only proc
 Here, we list a few of the most frequently used `vector` implementations.  
 
  * `CompactSparseVector`: This sparse implementation utilizes two internal data structures: a sorted list of non zero indices and the matching non zero values for each index.  All access is `O(log n)`.
- * `SparseHashDoubleVector`: This sparse implementation utilizes an internal hash map for all sparse values.  All operations except `getNonZeroIndices` have constant time.  The non zero indices are chached internally so that if no changes are made in between two calls to `getNonZeroIndices`, the second call will perform in constant time.
+ * `SparseHashDoubleVector`: This sparse implementation utilizes an internal hash map for all sparse values.  All operations except `getNonZeroIndices` have constant time.  The non zero indices are cached internally so that if no changes are made in between two calls to `getNonZeroIndices`, the second call will perform in constant time.
  * `TernaryVector`: This sparse integer vector represents all values as either being positive, zero, or negative.  The actualy value of all indices is discarded.
  * `DenseVector`: An array backed `vector`.  All operations except `magnitude` have constant access, but there is no support for sparse values.
  * `DenseDynamicMagnitudeVector`: An array backed `vector`.  Much like `DenseVector`, all operations are constant time, even `magnitude`.  Every vector modification updates `magnitude` so that models needing constant access to the vector's magnitude while also updating the values can have fast performance.
