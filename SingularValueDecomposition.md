@@ -4,7 +4,7 @@
 
 The S-Space package provides wrappers around several singular value decomposition implementations.  We currently have support for the following systems, in order of preference:
 
- * [SVDLIBC] (http://tedlab.mit.edu/~dr/SVDLIBC/)
+ * [SVDLIBC] (http://tedlab.mit.edu/~dr/SVDLIBC/) or try the version [here] (https://github.com/lucasmaystre/svdlibc)
  * [Matlab] (http://www.mathworks.com/products/matlab)
  * [GNU Octave] (http://www.gnu.org/software/octave/).  Note that the required sparse svd method is in an optional package and requires that the [ARPACK bindings for Octave] (http://octave.sourceforge.net/arpack/index.html)  are installed.
  * [JAMA] (http://math.nist.gov/javanumerics/jama/).  Note that should JAMA be used, it needs to be specified in the `CLASSPATH` variable.  In addition, if used from within a `.jar`, the `jama.path` property must be set to the jar file.
@@ -20,4 +20,4 @@ All S-Space implementations are permitted to use any of the tools above.  Howeve
 
 ## Using SVD in an S-Space
 
-S-Space implementations can use the SVD through the [`MatrixFactorization`] (http://fozziethebeat.github.com/S-Space/apidocs/edu/ucla/sspace/matrix/MatrixFactorization.html) interface.  Simply choose an [implementation](http://fozziethebeat.github.com/S-Space/apidocs/edu/ucla/sspace/matrix/factorization/package-frame.html) that you have installed, or even easier, call `SVD.getFastestAvailableFactorization()`, which will return the fastest available implemenation.
+S-Space implementations can use the SVD through the [`SingularValueDecomposition`] (http://fozziethebeat.github.com/S-Space/apidocs/edu/ucla/sspace/matrix/factorization/SingularValueDecomposition.html) interface.  Simply choose an [implementation](http://fozziethebeat.github.com/S-Space/apidocs/edu/ucla/sspace/matrix/factorization/package-frame.html) that you have installed, or even easier, call `SVD.getFastestAvailableFactorization()`, which will return the fastest available implemenation.
