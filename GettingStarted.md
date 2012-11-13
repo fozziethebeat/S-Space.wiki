@@ -72,7 +72,7 @@ Which will run all unit tests and report any failues.  After running, you should
     [INFO] Final Memory: 16M/455M
     [INFO] ------------------------------------------------------------------------
 
-If the build fails, then at least one unit test has failed.  Reprots of all unit tests will be stored under `target/surefire-reports/TEST-path.of.unit.test.xml
+If the build fails, then at least one unit test has failed.  Reports of all unit tests will be stored under `target/surefire-reports/TEST-path.of.unit.test.xml
 
 ## Building Your Own Semantic Space Algorithm ##
 
