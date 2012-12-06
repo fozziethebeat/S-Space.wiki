@@ -42,7 +42,6 @@ The directories contain the following information:
 
 The S-Space package uses [Apache Maven] (http://maven.apache.org/)  to build the project.  All of the classes can be compiled with:
 
-    user@machine$ ./add_non_maven-jars.sh
     user@machine$ mvn compile 
     [INFO] Scanning for projects...
     [INFO]                                                                         
