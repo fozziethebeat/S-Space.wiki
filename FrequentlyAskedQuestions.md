@@ -142,7 +142,7 @@ This is possible in any of the algorithms.  See the documentation for specifics.
 
 ### How big should my corpus be? ###
 
-That largely depends on the algorithm.  If your corpus is too small, the words may not have sufficient co-occurrence statistics to form a semantic vector that is actually representative.  Furthermore, some algorithms such as [LatentRelationalAnalysis LRA] require significantly more documents to produce good semantics.  Also, note that even with a large corpus, some words may not occur frequently enough to generate accurate vectors.
+That largely depends on the algorithm.  If your corpus is too small, the words may not have sufficient co-occurrence statistics to form a semantic vector that is actually representative.  Furthermore, some algorithms such as [Latent Relational Analysis](LatentRelationalAnalysis) require significantly more documents to produce good semantics.  Also, note that even with a large corpus, some words may not occur frequently enough to generate accurate vectors.
 
 Having too large of a corpus is also an important issue. LSA is much more sensitive to the number of documents in the corpus.   However, other word co-occurrence algorithms such as HAL and Random Indexing are still dependent on the number of words.  Some algorithms provide additional options to only calculate semantics for a specific number of words, which saves a large amount of space.
 
