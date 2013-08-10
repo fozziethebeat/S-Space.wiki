@@ -18,6 +18,9 @@ After semi-regular hiatuses, the S-Space package will be back in regular develop
     * Erk and Padó (2008)
     * Baroni and Zamparelli (2010)
   * Some kind of common interface to support easily generating in-context meaning from a pre-built model
+* Deprecate (or hide) all of the static-method SVD and MatrixIO code
+  * Use the new MatrixFactorization interfaces
+  * Optionally start depending on some nice matrix library to do the heavy lifting (might be a 4.0.0 change, ha!)
 
 # 3.1.0
 
