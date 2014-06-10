@@ -8,7 +8,7 @@ You can download a pre-compiled jar, javadoc, and the source files [here](/fozzi
 
     git clone git://github.com/fozziethebeat/S-Space.git
 
-If you would like to depend on the S-Space package as a maven artifact, we try to regulary deploy all of our jars to maven central.  Our package information is:
+If you would like to depend on the S-Space package as a maven artifact, we try to regularly deploy all of our jars to maven central.  Our package information is:
 
     <groupId>edu.ucla.sspace</groupId>
     <artifactId>sspace</artifactId>
@@ -30,7 +30,7 @@ Please file it in our [tracker] (https://github.com/fozziethebeat/S-Space/issues
 
 ### The code doesn't compile! ###
 
-Check that you're using Java 6.  (This is especially important for OS X, where the default Java version is currently Java 5.)  If you're building from the matser branch and using Java 6, [let us know] (mailto:s-space-research-dev@googlegroups.com).  We maintain that the master should always compile and pass all unit tests.  so if it doesn't for some reason, we will fix it right away.
+Check that you're using Java 6.  (This is especially important for OS X, where the default Java version is currently Java 5.)  If you're building from the master branch and using Java 6, [let us know] (mailto:s-space-research-dev@googlegroups.com).  We maintain that the master should always compile and pass all unit tests.  so if it doesn't for some reason, we will fix it right away.
 
 ### Can I get feature X? ### 
 
@@ -167,5 +167,5 @@ Second during the summer, many of the graduate students and undergraduates worki
 
 ### Why the name *Airhead* Research? ###
 
-Airhead Research sands for AI-Head Research.  This is a throw-back from an older name for the lab, which we have taken as our own.  We're still working on a nice-sounding acronym for "head" to fill out the title.
+Airhead Research stands for AI-Head Research.  This is a throw-back from an older name for the lab, which we have taken as our own.  We're still working on a nice-sounding acronym for "head" to fill out the title.
 
