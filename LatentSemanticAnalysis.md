@@ -2,7 +2,7 @@
 
 ## Introduction ##
 
-Latent Semantic Analysis (LSA) is an algorithm that uses a collection of documents to construct a a semantic space.  The algorithm constructs a word-by-document matrix where each row corresponds to a unique word in the document corpus and each column corresponds to a document.  The value at each position is how many times the row's word occurs in the column's document.  Then the [Singular Value Decomposition] (/fozziethebeat/S-Space/wiki/SingularValueDecomposition) is calculated for the word-document matrix to produce three matrices (UΣV), U - the wordspace, Σ - the singular values, and V - the document space.  The columns of U are then truncated to a small number of dimensions (typically 300), which produces the final semantic vectors.
+Latent Semantic Analysis (LSA) is an algorithm that uses a collection of documents to construct a semantic space.  The algorithm constructs a word-by-document matrix where each row corresponds to a unique word in the document corpus and each column corresponds to a document.  The value at each position is how many times the row's word occurs in the column's document.  Then the [Singular Value Decomposition] (/fozziethebeat/S-Space/wiki/SingularValueDecomposition) is calculated for the word-document matrix to produce three matrices (UΣV), U - the wordspace, Σ - the singular values, and V - the document space.  The columns of U are then truncated to a small number of dimensions (typically 300), which produces the final semantic vectors.
 
 For more information on LSA, see the [Wikipedia page] (http://en.wikipedia.org/wiki/Latent_semantic_analysis) on LSA.  Also the following papers give a good introduction to the uses of LSA:
 
