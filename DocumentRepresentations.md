@@ -36,8 +36,10 @@ Current the DocumentVectorBuilder combines term vectors simply by summing them t
 The following sample main shows how one might read a serialized semantic space from a file for the purpose of creating a DocumentVectorBuilder.  This program would then process two documents, which are both passed in as command line arguments, and print out the semantic similarity of the two documents.
 
     import edu.ucla.sspace.common.DocumentVectorBuilder;
-    import edu.ucla.sspace.common.StaticSemanticSpace;
+    import edu.ucla.sspace.common.SemanticSpace;
+    import edu.ucla.sspace.common.SemanticSpaceIO;
 
+    import edu.ucla.sspace.vector.DenseVector;
     import edu.ucla.sspace.vector.Vector;
 
     import java.io.BufferedReader;
@@ -47,13 +49,40 @@ The following sample main shows how one might read a serialized semantic space f
 
     public class SampleMain {
         public static void main(String[] args) throws IOException {
-            StaticSemanticSpace sspace = args[0]; 
+            SemanticSpace sspace = SemanticSpaceIO.load(args[0]);
+
+            // See how many dimensions are present in the SemanticSpace so that
+            // we can initialize the document vectors correctly.
+            int numDims = sspace.getVectorLength();
+
+            // Create the DocumentVectorBuilder which will use the
+            // term-to-vector mapping in the SemanticSpace to construct
+            // document-level representations
             DocumentVectorBuilder builder = new DocumentVectorBuilder(sspace);
+
+            // Create the first document's vector.  We create this manually (as
+            // the caller) because we should have some sense of how big the
+            // document is and whether it makes sense to have the document be
+            // represented as a sparse or full vector.
+            DoubleVector documentVector = new DenseVector(numDis);
+            
+            // Read in the first document and create a representation of it by
+            // summing the vectors for all of its tokens                        
             BufferedReader br = new BufferedReader(new FileReader(args[1]));
-            Vector documentVector = builder.buildVector(br);
+            builder.buildVector(br, documentVector);
+            br.close();
+
+            // Read in a second document and create a representation of it by
+            // summing the vectors for all of its tokens
             br = new BufferedReader(new FileReader(args[2]));
-            Vector documentVector2 = builder.buildVector(br);
- 
-            System.out.println(Similarity.cosineSimilarity(documentVector, documentVector2));
+            DoubleVector documentVector2 = new DenseVector(numDims);
+            builder.buildVector(br, documentVector2);
+            br.close();
+
+            double similiarty =
+                Similarity.cosineSimilarity(documentVector, documentVector2);
+            System.out.printf("The similarity of %s and %s is %f%n",
+                              args[1], args[2], sim);
+
         }
     }
