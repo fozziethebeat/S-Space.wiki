@@ -2,7 +2,7 @@
 
 ##  Introduction ##
 
-The command-line executable programs produce semantic spaces and save them as `.sspace` files.  We use four file formats: binary and text, and sparse equivalents.  The default for all command line programs is to produce a text.  
+The command-line executable programs produce semantic spaces and save them as `.sspace` files.  We use four file formats: binary and text, and their sparse equivalents.  The default for all command line programs is to produce a sparse binary output.  
 
 The sparse versions should be used if the algorithm produces semantic vectors in which more than half of the values are 0 (e.g. RandomIndexing).  The sparse versions are much more compact for these types of semantic spaces and will be both faster to read and write as well as be much smaller on disk.
 
